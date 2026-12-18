@@ -12,7 +12,7 @@ puse de Grig:
   până la ora de închidere, peste weekend mutăm datele finale, luni se lucrează în Odoo.
 - **BOCP rămâne deschis doar pentru citire** încă 3 luni (istoric, stornări, căutări), ca plasă de siguranță.
 
-Data propusă: **luni, 1 martie 2027** (vineri 26 februarie seara începe mutarea). Început de lună → contabilul
+Data **stabilită de Grig (18.12.2026): luni, 1 martie 2027** (vineri 26 februarie seara începe mutarea). Început de lună → contabilul
 are lunile curate: februarie integral din BOCP, martie integral din Odoo. Data se confirmă doar dacă toate
 condițiile de la secțiunea 4 sunt bifate; altfel se mută la 1 aprilie, nu se forțează.
 
@@ -118,7 +118,7 @@ reală (clic cu clic), apoi o refacem în Odoo.
 - **Clienții portalului B2B BOCP**: anunțați cu o săptămână înainte (adresa nouă, contul nou).
 
 ## 7. Ce îmi trebuie de la Grig pentru plan
-1. Acordul pe **data propusă** (1 martie 2027) sau alta, tot început de lună.
+1. ~~Acordul pe data propusă~~ — **confirmat 18.12.2026: 1 martie 2027.**
 2. **Ora de închidere** a facturării vinerea (presupus 18:00).
 3. Câte **30 de minute lângă fiecare rol** (call center, facturare, logistică, Ana), ca să notez rutina exactă.
 4. Cine sunt **oamenii de sprijin** pe departamente.
