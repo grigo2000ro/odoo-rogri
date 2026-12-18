@@ -153,5 +153,18 @@
     din ANAF) — apăruți după exportul BOCP din 12.11.
   - Reparat: adresa de livrare se crea fără `no_vat_validation` → Odoo respingea comanda; CUI-ul invalid din magazin
     merge acum în note, nu la CUI.
+- **Viteza paginilor de administrare** (măsurat în Chrome, același calculator, 18.12.2026; timp de la clic până la
+  ultima cerere de rețea, 2 rulări; BOCP = producție, Odoo = test pe VPS-ul comun):
+  | Ecran | BOCP | Odoo |
+  |---|---|---|
+  | Prima deschidere (pagina principală) | 6,05 s | 2,67 s |
+  | Ofertare și comenzi | 1,05–1,52 s | 0,35–0,42 s |
+  | eCommerce | 3,95–5,40 s | 1,06–1,79 s |
+  | eMag | 1,99–2,09 s | (fără comenzi încă) |
+  | Bonuri de vânzare / Toate comenzile | 1,12–1,55 s | 0,62–1,65 s |
+  | Catalog produse (1.150) | 0,99–1,24 s | 1,18–1,94 s |
+  | Agenda contacte (~70.000) | 3,20–5,49 s | 0,51–2,34 s |
+  Atenție: Odoo are încă puține comenzi (BOCP are ani de istoric); contactele și produsele sunt comparabile
+  (aceleași volume). O măsurare Odoo de 24 s a fost o coincidență (repetată de 3 ori: 0,6–0,75 s).
 - Capcane Odoo 19: categoria-rădăcină „All” (`product.product_category_all`) nu mai există; prețul implicit e 1 leu;
   fișierele copiate în container sunt ale lui root → se șterg cu `exec -u root`.
