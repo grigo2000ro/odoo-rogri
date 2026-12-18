@@ -37,6 +37,8 @@ ce cuvânt vede*. Pentru asta, înainte de construcție stăm **30 de minute lâ
 reală (clic cu clic), apoi o refacem în Odoo.
 
 ### Rutinele de reprodus (de completat după observare)
+Prima observare (Activity Log, 17.12.2026): `rutine_operatori.md`. De acolo a ieșit o cerință nouă: Odoo trebuie
+să trimită înapoi în magazine **statusul, AWB-ul și factura**, cum face azi BOCP.
 - **Call center:** telefon → Ofertare și comenzi → Nou → CUI client (vine din ANAF) → produse → trimite oferta /
   confirmă → etapă.
 - **Facturare:** De facturat! → Emite → AWB → tipărește → etapa „Predat curierului”.
