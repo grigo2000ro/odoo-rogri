@@ -8,6 +8,20 @@ from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
 
+
+def _cui_valid(cui):
+    """CUI românesc cu cifra de control corectă (cu sau fără RO); codurile de TVA străine (PL…, DE…) se acceptă."""
+    import re
+    c = re.sub(r"\s+", "", str(cui or "")).upper()
+    if re.fullmatch(r"(?!RO)[A-Z]{2}[0-9A-Z]{6,12}", c) and re.search(r"\d", c):
+        return True
+    c = c.removeprefix("RO")
+    if not re.fullmatch(r"\d{2,10}", c):
+        return False
+    corp, control = c[:-1].rjust(9, "0"), int(c[-1])
+    s = sum(int(a) * int(b) for a, b in zip(corp, "753217532")) * 10 % 11
+    return (0 if s == 10 else s) == control
+
 # Starea comenzii în WooCommerce → etapa din rogri_comenzi
 ETAPA_DIN_STARE = {
     "pending": "confirmare_plata",
@@ -212,10 +226,14 @@ class RogriMagazin(models.Model):
             judet = self.env["res.country.state"].search(
                 [("country_id", "=", ro.id), ("code", "=", (b.get("state") or "").upper())], limit=1)
             firma = bool(cui) or bool(b.get("company"))
+            cui_bun = cui if _cui_valid(cui) else False
+            if cui and not cui_bun:
+                probleme.append(f"CUI invalid în magazin: „{cui}” (pus în note, nu la CUI)")
             client = Partner.create({
                 "name": (b.get("company") if firma and b.get("company") else
                          f"{b.get('first_name', '')} {b.get('last_name', '')}".strip()) or email or "Client magazin",
-                "is_company": firma, "vat": cui or False, "email": email or False, "phone": b.get("phone") or False,
+                "comment": f"CUI din magazin (invalid): {cui}" if cui and not cui_bun else False,
+                "is_company": firma, "vat": cui_bun, "email": email or False, "phone": b.get("phone") or False,
                 "street": b.get("address_1") or False, "street2": b.get("address_2") or False,
                 "city": b.get("city") or False, "zip": b.get("postcode") or False,
                 "country_id": ro.id if (b.get("country") or "RO") == "RO" else False,
@@ -225,14 +243,14 @@ class RogriMagazin(models.Model):
         livrare = client
         s = o.get("shipping") or {}
         if s.get("address_1") and (s.get("address_1"), s.get("city")) != (client.street, client.city):
-            livrare = self.env["res.partner"].search([("parent_id", "=", client.id), ("type", "=", "delivery"),
+            livrare = Partner.search([("parent_id", "=", client.id), ("type", "=", "delivery"),
                                                       ("street", "=", s.get("address_1")),
                                                       ("city", "=", s.get("city"))], limit=1)
             if not livrare:
                 ro = self.env.ref("base.ro")
                 judet = self.env["res.country.state"].search(
                     [("country_id", "=", ro.id), ("code", "=", (s.get("state") or "").upper())], limit=1)
-                livrare = self.env["res.partner"].create({
+                livrare = Partner.create({
                     "parent_id": client.id, "type": "delivery",
                     "name": f"{s.get('first_name', '')} {s.get('last_name', '')}".strip() or False,
                     "street": s.get("address_1"), "street2": s.get("address_2") or False, "city": s.get("city"),

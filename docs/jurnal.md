@@ -137,5 +137,21 @@
   „STR MITROPOLIEI NR 39”); 463 amestecate → eticheta **„Adresă de verificat (BOCP)”** (461 rămase după pasul 3;
   Contacte → filtrează după etichetă); 754 livrări identice cu sediul → șterse (niciuna folosită pe comenzi/facturi).
   Copie înainte: `/root/backup-claude/odoo_test_adrese_inainte_20261113_1130.csv` (1.645 rânduri).
+
+## 18.12.2026
+- Plan de trecere (`plan_trecere.md`): **trecerea pe 1 martie 2027** (stabilită de Grig). Rutinele din Activity Log
+  BOCP: `rutine_operatori.md`. Document pentru operatori (înregistrare pași + întrebări pe roluri):
+  https://claude.ai/artifact/JY5ELikU9TMzvLBK5nQXaw
+- **ambalajecurierat.ro LIVE legat de Odoo de test (doar citire, cu OK-ul lui Grig):** magazinul e live pe WooCommerce
+  (`/home/ambalaje/web/ambalajecurierat.ro/public_html`). Cheie API nouă „Odoo (doar citire comenzi)”, id 8,
+  drepturi `read` (copie înainte: `/home/ambalaje/tmp/live_api_keys_inainte_20261218_0108.sql`); cheia în
+  `/root/secrete/odoo-test.env` (`WOO_LIVE_CK/CS`). Verificat: citire 200 (7.844 comenzi), scriere refuzată 401.
+  BOCP preia comenzile în continuare ca înainte (nimic schimbat la el).
+  - În Odoo: magazinul „ambalajecurierat.ro” activ (preluare la 5 minute); cel de test oprit.
+  - Primele 3 zile: **58 comenzi, toate preluate, 0 diferențe de total (15.800,75 vs 15.800,80 lei — rotunjiri),
+    0 produse negăsite**; 23 noi / 32 finalizate; card 26, ramburs 28, OP 1. 41 clienți noi (19 firme, completate
+    din ANAF) — apăruți după exportul BOCP din 12.11.
+  - Reparat: adresa de livrare se crea fără `no_vat_validation` → Odoo respingea comanda; CUI-ul invalid din magazin
+    merge acum în note, nu la CUI.
 - Capcane Odoo 19: categoria-rădăcină „All” (`product.product_category_all`) nu mai există; prețul implicit e 1 leu;
   fișierele copiate în container sunt ale lui root → se șterg cu `exec -u root`.
